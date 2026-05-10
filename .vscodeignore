@@ -1,0 +1,9 @@
+.vscode/**
+.vscode-test/**
+src/**
+node_modules/**
+.git/**
+*.ts.map
+*.ts
+tsconfig.json
+vsc-extension-quickstart.md

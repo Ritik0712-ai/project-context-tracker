@@ -1,0 +1,64 @@
+{
+  "name": "project-context-tracker",
+  "displayName": "Project Context Tracker",
+  "description": "Automatically maintains a CONTEXT.md file with project intelligence at workspace root",
+  "version": "0.0.1",
+  "publisher": "developer",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Notebooks"
+  ],
+  "activationEvents": [
+    "onWorkspaceContains:*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "projectContext.refresh",
+        "title": "Project Context: Refresh Now",
+        "category": "Project Context"
+      }
+    ],
+    "configuration": {
+      "title": "Project Context Tracker",
+      "properties": {
+        "projectContextTracker.debounceMs": {
+          "type": "number",
+          "default": 2000,
+          "description": "Debounce delay in milliseconds before regenerating CONTEXT.md"
+        },
+        "projectContextTracker.maxFolderDepth": {
+          "type": "number",
+          "default": 3,
+          "description": "Maximum folder depth for tree view"
+        },
+        "projectContextTracker.contextFileName": {
+          "type": "string",
+          "default": "CONTEXT.md",
+          "description": "Name of the generated context file"
+        },
+        "projectContextTracker.notesFileName": {
+          "type": "string",
+          "default": "NOTES.md",
+          "description": "Name of the developer's notes file"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.21.0",
+    "typescript": "^5.3.0"
+  }
+}
